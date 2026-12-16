@@ -1,7 +1,9 @@
 
+# ChatPromptTemplate gives the AI separate system and human instructions.
 from langchain_core.prompts import ChatPromptTemplate
 
 
+# Build one reusable chat prompt for converting requirements into test cases.
 TEST_GENERATION_PROMPT = ChatPromptTemplate.from_messages(
     [
         (

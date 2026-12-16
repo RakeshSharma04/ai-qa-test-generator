@@ -1,12 +1,16 @@
 
+# pytest discovers test_ functions and provides assertion and fixture support.
 import pytest
+# ValidationError tells us exactly which Pydantic rules rejected input data.
 from pydantic import ValidationError
 
-from app.services.schemas import TestCaseSuite
+# Import the complete response model under test.
+# Alias the model so pytest does not mistake it for a test class.
+from app.services.schemas import TestCaseSuite as _TestCaseSuite
 
 
 def test_valid_test_case_suite():
-
+    # Build a complete valid suite to confirm normal data is accepted.
     data = {
         "requirement_summary": "Registered users can log in.",
         "test_cases": [
@@ -40,14 +44,15 @@ def test_valid_test_case_suite():
         "open_questions": []
     }
 
-    result = TestCaseSuite.model_validate(data)
+    # Convert the dictionary through Pydantic before inspecting it.
+    result = _TestCaseSuite.model_validate(data)
 
-    assert len(result.test_cases) == 1
-    assert result.test_cases[0].priority == "high"
+    assert len(result.test_cases) == 1  # Confirm exactly one test case was retained.
+    assert result.test_cases[0].priority == "high"  # Confirm allowed priority values remain accessible.
 
 
 def test_invalid_priority():
-
+    # Use a priority outside the Literal choices to test rejection.
     data = {
         "requirement_summary": "Registered users can log in.",
         "test_cases": [
@@ -70,12 +75,13 @@ def test_invalid_priority():
         ]
     }
 
+    # Validation must raise an error instead of silently accepting invalid data.
     with pytest.raises(ValidationError):
-        TestCaseSuite.model_validate(data)
+        _TestCaseSuite.model_validate(data)
 
 
 def test_empty_test_steps():
-
+    # Use an empty step list to test the minimum-length rule.
     data = {
         "requirement_summary": "Registered users can log in.",
         "test_cases": [
@@ -92,5 +98,6 @@ def test_empty_test_steps():
         ]
     }
 
+    # Validation must reject test cases that contain no executable steps.
     with pytest.raises(ValidationError):
-        TestCaseSuite.model_validate(data)
+        _TestCaseSuite.model_validate(data)

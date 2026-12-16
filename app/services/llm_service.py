@@ -31,14 +31,16 @@
 #     return llm
 
 
+# ChatOllama is the LangChain adapter that sends prompts to Ollama.
 from langchain_ollama import ChatOllama
 
 
 def get_llm():
+    # Return a local Gemma chat model configured for predictable, long answers.
     return ChatOllama(
-        model="gemma3:4b",
-        temperature=0,
-        num_predict=4096,
+        model="gemma3:4b",  # Selects the 4-billion-parameter Gemma model in Ollama.
+        temperature=0,  # Keeps responses focused instead of creative or random.
+        num_predict=4096,  # Limits the answer length to at most 4096 predicted tokens.
     )
 
 
