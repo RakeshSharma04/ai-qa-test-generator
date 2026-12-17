@@ -50,6 +50,22 @@ TEST_GENERATION_PROMPT = ChatPromptTemplate.from_messages(
 
             17. Populate coverage_notes with the scenarios
                 covered and any important gaps.
+
+            18. Ensure the test suite includes positive,
+                negative and boundary scenarios wherever
+                the requirement supports them.
+
+            19. Pay special attention to numeric limits,
+                thresholds, minimums, maximums and
+                state transitions.
+
+            20. For every threshold, test values immediately
+                below, at and above the threshold where
+                applicable.
+
+            21. Do not invent boundary conditions that
+                are not supported by the requirement.
+
                 
 
             Return the result using the provided structured schema.

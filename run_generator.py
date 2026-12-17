@@ -1,7 +1,7 @@
 
 # Reuse the test-generation function from the application service.
 from app.services.test_generator import generate_test_cases
-
+from app.services.quality_validator import validate_suite
 
 # Store the product requirement exactly as text for the AI to analyse.
 requirement = """
@@ -14,7 +14,7 @@ The system should:
 - Display validation for empty fields.
 - Provide a Forgot Password option.
 """
-
+requested_count = 10
 try:
     # Ask the service to generate the requested number of test cases.
     result = generate_test_cases(
@@ -62,3 +62,18 @@ try:
 except Exception as error:
     # Display a useful message when model generation or output handling fails.
     print("Test generation failed:", error)
+
+# Validate generated suite
+issues = validate_suite(
+    result,
+    requested_count=10
+)
+
+print("\nQUALITY VALIDATION")
+print("==================")
+
+if issues:
+    for issue in issues:
+        print(f"WARNING: {issue}")
+else:
+    print("All deterministic quality checks passed.")
